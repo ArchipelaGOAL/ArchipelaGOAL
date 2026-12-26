@@ -280,7 +280,9 @@
             ;; tp can disrupt game state pretty aggressively, protect against it
             (while (or (nonzero? *ap-block-tp*) (movie?)) (suspend-for (seconds 1)))
             (set! (-> *game-info* current-continue) (get-continue-by-name *game-info* "village1-warp"))
-            (initialize! *game-info* 'die (the-as game-save #f) "village1-warp"))))
+            (initialize! *game-info* 'die (the-as game-save #f) "village1-warp")
+            ;; auto-save so that re-loading the savegame doesn't undo the teleport trap.
+            (ap-auto-save!))))
       ((= trap-id 8) ;; Despair Trap
         (process-spawn-function process
           (lambda :behavior process ()
