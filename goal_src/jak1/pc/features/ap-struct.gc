@@ -463,7 +463,7 @@
   )
 )
 
-(defun ap-is-hub-level? ((level basic))
+(defun ap-is-hub-level? ((level symbol))
 "Returns #t if the level is a hub level (To determine whether Jak is currently entering/leaving a level)."
   (case level
     ;; Lavatube counts as a hub level here as Jak enters citadel from it.
@@ -474,7 +474,7 @@
   )
 )
 
-(defun ap-is-randomizable-level? ((level basic))
+(defun ap-is-randomizable-level? ((level symbol))
 "Returns #t if the level could be randomized (and is not a hub/connector level)."
   (case level
     (('jungle 'beach 'misty 'rolling 'sunken 'swamp 'maincave 'snow 'citadel)
@@ -489,7 +489,7 @@
   (!= (-> *ap-info-jak1* randomized-levels level-id) level-id)
 )
 
-(defun ap-get-level-id ((level basic))
+(defun ap-get-level-id ((level symbol))
 "Given a level name, returns the level id for the randomization."
   (case level
     (('jungle)
@@ -554,7 +554,7 @@ Re-applies current eco after teleportation, and gives yellow eco when leaving 'S
   (initialize! *game-info* 'die (the-as game-save #f) (the-as string #f))
 )
 
-(defun ap-rando-transition-level ((prev-level-name basic) (next-level-name basic))
+(defun ap-rando-transition-level ((prev-level-name symbol) (next-level-name symbol))
 "This function teleports Jak to the randomized level checkpoint if applicable.
 Called whenever Jak moves to a potentially randomized new level (either via moving or in a cutscene).
 Returns #t if Jak is teleported. If #f is returned, this function did nothing."

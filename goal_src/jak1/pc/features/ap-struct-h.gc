@@ -166,4 +166,4 @@
   (snow 7)
   (citadel 8))
 
-(define-extern ap-rando-transition-level (function basic basic symbol))
+(define-extern ap-rando-transition-level (function symbol symbol symbol))
