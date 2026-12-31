@@ -944,7 +944,9 @@
                                         :top 301122.0937
                                         :bot -524288.0000
                                         :points
-                                        (1525182.5000 2034822.6250 842849.0625 -804235.9375)
+                                        ;; AP - Move the boundary from FJ->SV a bit so that the last mirror is still in FJ.
+                                        ;; (1525182.5000 2034822.6250 842849.0625 -804235.9375)
+                                        (1482616.8750 2064794.1250 800283.5625 -774264.2500)
                                         :fwd
                                         (vis vi1 #f))
                   (static-load-boundary :flags (closed)
@@ -1454,10 +1456,12 @@
                                         :bot -304623.5000
                                         :points
                                         (11519060.0000 -18551140.0000 11449090.0000 -18346224.0000 11380415.0000 -18514333.0000)
+                                        ;; AP - replace this "set checkpoint" boundary with a "set level" boundary as it makes more sense for level rando.
+                                        ;; :fwd
+                                        ;; (checkpt "citadel-entrance" #f)
                                         :fwd
-                                        (checkpt "citadel-entrance" #f)
-                                        :bwd
-                                        (checkpt "citadel-entrance" #f))
+                                        (vis lav #f))
+                                        ;; (checkpt "citadel-entrance" #f))
                   (static-load-boundary :flags (player)
                                         :top 155912.2656
                                         :bot -524288.0000
